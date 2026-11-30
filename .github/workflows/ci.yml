@@ -8,7 +8,7 @@ on:
 
 jobs:
   security-gates:
-    name: Security gates: secret scan, string-built SQL
+    name: "Security gates: secret scan, string-built SQL"
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository with full history
@@ -23,7 +23,7 @@ jobs:
         run: bash scripts/check-sql-interpolation.sh
 
   api:
-    name: API: build, test, coverage gate
+    name: "API: build, test, coverage gate"
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -58,7 +58,7 @@ jobs:
           retention-days: 14
 
   fl-db-isolation:
-    name: fl-service: DB credential isolation
+    name: "fl-service: DB credential isolation"
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -92,7 +92,7 @@ jobs:
         run: docker compose -f docker-compose.yml -f docker-compose.fl.yml down -v
 
   frontend:
-    name: Frontend: lint, test, build
+    name: "Frontend: lint, test, build"
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
