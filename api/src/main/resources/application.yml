@@ -1,5 +1,7 @@
 server:
-  port: 8080
+  port: ${PORT:8080}
+  # Hosts such as Render end HTTPS at a proxy. Trusting X-Forwarded-* keeps the OAuth redirect URI on https and the public host.
+  forward-headers-strategy: ${SERVER_FORWARD_HEADERS_STRATEGY:framework}
 
 spring:
   application:
