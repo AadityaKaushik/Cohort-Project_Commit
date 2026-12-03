@@ -167,7 +167,8 @@ export function FederatedLearningDemoPage() {
                 ? status.your_rated_rounds >= status.minimum_rated_rounds
                   ? `You are opted in with ${status.your_rated_rounds} rated interview rounds, so you train in every round too.`
                   : `You are opted in but have ${status.your_rated_rounds} rated interview rounds; ${status.minimum_rated_rounds} are needed to train, so you sit out.`
-                : 'You are not opted in, so only synthetic people train. Opt in on the Privacy page to take part.'}{' '}
+                    : 'You are not opted in, so no round will run. Opt in on the Privacy page first.'}{' '}
+
               Pick 1 synthetic person to see a round refused for being too small.
             </p>
             {error && (

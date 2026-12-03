@@ -123,6 +123,13 @@ describe('FederatedLearningDemoPage', { timeout: 20000 }, () => {
     expect(await screen.findByText(/round 6 refused: 2 participant\(s\) is below the minimum cohort size of 3/i)).toBeInTheDocument()
   })
 
+  it('says that no round runs when the user is not opted in', async () => {
+    vi.mocked(demoApi.getFlDemoStatus).mockResolvedValue(status({ opted_in: false }))
+    renderPage()
+
+    expect(await screen.findByText(/you are not opted in, so no round will run/i)).toBeInTheDocument()
+  })
+
   it('says when the federated learning service is not running', async () => {
     vi.mocked(demoApi.getFlDemoStatus).mockResolvedValue(status({ available: false, model: null, versions: [] }))
     renderPage()
