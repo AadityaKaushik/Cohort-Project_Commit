@@ -28,6 +28,8 @@ describe('PrivacyLedgerTable', () => {
     expect(screen.getByRole('button', { name: 'Expand vector for round 4' })).toBeInTheDocument()
     expect(screen.getByText('v1')).toBeInTheDocument()
     expect(screen.getByText('v2')).toBeInTheDocument()
+    expect(screen.getByText('entry-1')).toHaveAttribute('title', 'entry-1')
+    expect(screen.getByText('entry-2')).toHaveAttribute('title', 'entry-2')
     expect(screen.getByText('1.7320')).toBeInTheDocument()
     expect(screen.getByText('0.5000')).toBeInTheDocument()
     expect(screen.getByText('7')).toBeInTheDocument()

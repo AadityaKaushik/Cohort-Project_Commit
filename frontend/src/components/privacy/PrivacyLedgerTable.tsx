@@ -6,7 +6,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { VectorInspector } from '@/components/privacy/VectorInspector'
 import { useIsMobile } from '@/hooks/use-mobile'
 
-const LEDGER_COLUMNS = ['Round', 'Schema', 'Sent', 'Cohort size', 'Pre-clip norm', 'Post-clip norm', 'Noise (sigma)', 'Epsilon']
+const LEDGER_COLUMNS = ['Round', 'ID', 'Schema', 'Sent', 'Cohort size', 'Pre-clip norm', 'Post-clip norm', 'Noise (sigma)', 'Epsilon']
 
 interface PrivacyLedgerTableProps {
   entries: PrivacyLedgerEntry[]
@@ -40,6 +40,8 @@ export function PrivacyLedgerTable({ entries, featureNames }: PrivacyLedgerTable
                 </Button>
               </div>
               <dl className="mt-2 grid grid-cols-2 gap-x-3 gap-y-1 text-xs">
+                <dt className="text-muted-foreground">Round ID</dt>
+                <dd className="text-right font-mono" title={entry.id}>{entry.id.slice(0, 8)}</dd>
                 <dt className="text-muted-foreground">Schema version</dt>
                 <dd className="text-right">v{entry.schema_version}</dd>
                 <dt className="text-muted-foreground">Cohort size</dt>
@@ -95,6 +97,7 @@ export function PrivacyLedgerTable({ entries, featureNames }: PrivacyLedgerTable
                   </Button>
                 </TableCell>
                 <TableCell>{entry.round_number}</TableCell>
+                <TableCell><span className="font-mono" title={entry.id}>{entry.id.slice(0, 8)}</span></TableCell>
                 <TableCell>v{entry.schema_version}</TableCell>
                 <TableCell className="text-xs text-muted-foreground">{new Date(entry.created_at).toLocaleString()}</TableCell>
                 <TableCell>{entry.cohort_size}</TableCell>
@@ -105,7 +108,7 @@ export function PrivacyLedgerTable({ entries, featureNames }: PrivacyLedgerTable
               </TableRow>
               {expanded && (
                 <TableRow className="hover:bg-transparent">
-                  <TableCell colSpan={9} className="bg-surface-2/40">
+                  <TableCell colSpan={10} className="bg-surface-2/40">
                     <VectorInspector vector={entry.transmitted_vector} featureNames={featureNames} />
                   </TableCell>
                 </TableRow>
