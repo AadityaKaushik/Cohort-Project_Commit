@@ -205,7 +205,7 @@ export function FederatedLearningDemoPage() {
         </>
       )}
 
-      <SectionCard title="Recent rounds" description="Stored by the API. Accepted rounds publish a model version; refused rounds leave the last one serving.">
+      <SectionCard title="Latest 20 rounds" description="Stored by the API, newest first. Accepted rounds publish a model version; refused rounds leave the last one serving.">
         {status.rounds.length === 0 ? (
           <p className="text-sm text-muted-foreground">No rounds yet.</p>
         ) : (

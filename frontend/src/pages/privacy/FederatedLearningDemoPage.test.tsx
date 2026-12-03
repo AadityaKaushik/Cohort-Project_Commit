@@ -75,6 +75,12 @@ describe('FederatedLearningDemoPage', { timeout: 20000 }, () => {
     expect(screen.getByText(/below the minimum cohort size of 3/)).toBeInTheDocument()
   })
 
+  it('labels the round list as the latest 20', async () => {
+    renderPage()
+
+    expect(await screen.findByText('Latest 20 rounds')).toBeInTheDocument()
+  })
+
   it('runs a round with the chosen noise and reports the new version', async () => {
     vi.mocked(demoApi.runFlDemoRound).mockResolvedValue({
       exported_users: 1, export_failures: 0, round_ran: true, round_number: 5, accepted: true, reason: null, cohort_size: 21, sat_out_count: 0, model_version: 4, check_accuracy: 0.6,
