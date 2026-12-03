@@ -155,7 +155,7 @@ Never included: free text, names, company names, job titles, dates, interviewer 
 
 ### 3.3 Isolation
 
-- Participation is opt-in and off by default. Opting out stops the user's features from being exported for the next round.
+- Participation is opt-in and off by default. Opting out stops the user's features from being exported for the next round. Features already stored in the FL service are not deleted on opt-out; they remain until account deletion.
 - The Java API is the only process that reads user content. Every 6 hours `FlFeatureExportJob` computes, for each opted-in user, the current 24 features and one labelled example per rated debrief, and sends them to the client side of the FL service, keyed by the user's random UUID. Nothing else is sent. The server side of a round only ever sees each client's clipped, noised model update.
 - The fl-service container has no database credentials. A CI job starts the stack and fails if any main-database credential is present in its environment. The database role `cohort_fl` exists with `USAGE` on the `fl` schema only, `SELECT` and `INSERT` on the two FL tables, and no rights on any user table; an integration test checks these grants.
 - Round results and ledger entries are written by the Java API into the `fl` schema.
