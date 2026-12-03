@@ -22,10 +22,12 @@ function entry(overrides: Partial<PrivacyLedgerEntry> = {}): PrivacyLedgerEntry 
 
 describe('PrivacyLedgerTable', () => {
   it('shows one row per entry with its round metadata', () => {
-    render(<PrivacyLedgerTable entries={[entry(), entry({ id: 'entry-2', round_number: 4, cohort_size: 7, pre_clip_norm: 0.5 })]} />)
+    render(<PrivacyLedgerTable entries={[entry(), entry({ id: 'entry-2', round_number: 4, schema_version: 2, cohort_size: 7, pre_clip_norm: 0.5 })]} />)
 
     expect(screen.getByRole('button', { name: 'Expand vector for round 3' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Expand vector for round 4' })).toBeInTheDocument()
+    expect(screen.getByText('v1')).toBeInTheDocument()
+    expect(screen.getByText('v2')).toBeInTheDocument()
     expect(screen.getByText('1.7320')).toBeInTheDocument()
     expect(screen.getByText('0.5000')).toBeInTheDocument()
     expect(screen.getByText('7')).toBeInTheDocument()
