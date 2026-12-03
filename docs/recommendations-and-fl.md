@@ -189,7 +189,7 @@ A cohort of 3 is hard to reach with one or two real users, so the demo fills the
 
 There are two ways to run it, both only under the `dev` profile:
 
-- The page `/privacy/federated-learning`, linked from the Privacy page. Pick how many synthetic people join and the noise level (1.0, or 0.5 and 0.25 for the demo only), run one round or five, and see the model version, its 24 weights, check-set accuracy per version, every stored round and the user's own predicted confidence. "Reset to version 0" removes the synthetic clients and the trained versions.
+- The page `/privacy/federated-learning`, linked from the Privacy page. Pick how many synthetic people join and the noise level (1.0, or 0.5 and 0.25 for the demo only), run one round or five, and see the model version, its 24 weights, check-set accuracy per version, the latest 20 stored rounds and the user's own predicted confidence. "Reset to version 0" removes the synthetic clients and the trained versions.
 - `python -m app.demo.simulate`, which does the same from a terminal.
 
 Results produced with synthetic clients check that the mechanism works. They are not evidence about real job seekers.
